@@ -661,19 +661,63 @@ window.__wkCodeBlocks = {};
   </div></div>
 </div>
 
-<!-- 3. TRANSLATE PANEL -->
+<!-- ============ TRANSLATE PANEL ============ -->
 <div class="full-panel" id="translatePanel">
-  <div class="panel-header"><div class="panel-title"><i class="fas fa-language"></i> Real-time Translation 2027 🌍</div><button class="btn ghost" onclick="closePanel('translatePanel')"><i class="fas fa-arrow-left"></i> Back</button></div>
-  <div class="panel-body"><div class="panel-inner">
-    <div class="lang-selector">
-      <select class="lang-select" id="translateFrom"><option value="auto">🔍 Auto-detect</option><option value="en">🇬🇧 English</option><option value="ha">🇳🇬 Hausa</option><option value="yo">🇳🇬 Yoruba</option><option value="ig">🇳🇬 Igbo</option><option value="pcm">🇳🇬 Pidgin</option><option value="ar">🇸🇦 Arabic</option><option value="fr">🇫🇷 French</option><option value="sw">🌍 Swahili</option><option value="es">🇪🇸 Spanish</option></select>
-      <button class="lang-swap" aria-label="Swap languages" onclick="swapLanguages()"><i class="fas fa-right-left"></i></button>
-      <select class="lang-select" id="translateTo"><option value="en">🇬🇧 English</option><option value="ha">🇳🇬 Hausa</option><option value="yo">🇳🇬 Yoruba</option><option value="ig">🇳🇬 Igbo</option><option value="pcm">🇳🇬 Pidgin</option><option value="ar">🇸🇦 Arabic</option><option value="fr">🇫🇷 French</option><option value="sw">🌍 Swahili</option><option value="es">🇪🇸 Spanish</option></select>
+  <div class="panel-header">
+    <div class="panel-title"><i class="fas fa-language"></i> Real-time Translation 🌍</div>
+    <button class="btn ghost" onclick="closeTranslatePanel()"><i class="fas fa-arrow-left"></i> Back</button>
+  </div>
+  <div class="panel-body">
+    <div class="panel-inner">
+      <div class="lang-selector">
+        <select class="lang-select" id="translateFrom">
+          <option value="auto">🔍 Auto-detect</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ha">🇳🇬 Hausa</option>
+          <option value="ar">🇸🇦 Arabic</option>
+          <option value="fr">🇫🇷 French</option>
+          <option value="yo">🇳🇬 Yoruba</option>
+          <option value="ig">🇳🇬 Igbo</option>
+          <option value="sw">🌍 Swahili</option>
+          <option value="es">🇪🇸 Spanish</option>
+          <option value="pt">🇵🇹 Portuguese</option>
+          <option value="de">🇩🇪 German</option>
+          <option value="zh">🇨🇳 Chinese</option>
+          <option value="hi">🇮🇳 Hindi</option>
+          <option value="ru">🇷🇺 Russian</option>
+          <option value="ja">🇯🇵 Japanese</option>
+          <option value="tr">🇹🇷 Turkish</option>
+          <option value="ur">🇵🇰 Urdu</option>
+        </select>
+        <button class="lang-swap" onclick="swapLanguages()" title="Swap"><i class="fas fa-right-left"></i></button>
+        <select class="lang-select" id="translateTo">
+          <option value="en">🇬🇧 English</option>
+          <option value="ha">🇳🇬 Hausa</option>
+          <option value="ar">🇸🇦 Arabic</option>
+          <option value="fr">🇫🇷 French</option>
+          <option value="yo">🇳🇬 Yoruba</option>
+          <option value="ig">🇳🇬 Igbo</option>
+          <option value="sw">🌍 Swahili</option>
+          <option value="es">🇪🇸 Spanish</option>
+          <option value="pt">🇵🇹 Portuguese</option>
+          <option value="de">🇩🇪 German</option>
+          <option value="zh">🇨🇳 Chinese</option>
+          <option value="hi">🇮🇳 Hindi</option>
+          <option value="ru">🇷🇺 Russian</option>
+          <option value="ja">🇯🇵 Japanese</option>
+          <option value="tr">🇹🇷 Turkish</option>
+          <option value="ur">🇵🇰 Urdu</option>
+        </select>
+      </div>
+      <textarea class="search-big" id="translateInput" rows="6" placeholder="Type or paste text to translate..." style="min-height:130px;resize:vertical;font-family:inherit"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+        <button class="btn accent" style="flex:1;justify-content:center" onclick="doTranslate()"><i class="fas fa-language"></i> Translate Now</button>
+        <button class="btn solid" onclick="speakTranslation()"><i class="fas fa-volume-up"></i> Listen</button>
+        <button class="btn solid" onclick="startLiveTranslateVoice()"><i class="fas fa-microphone"></i> Voice</button>
+      </div>
+      <div id="translateResults"></div>
     </div>
-    <textarea class="search-big" id="translateInput" rows="6" placeholder="Type or paste text to translate..." style="min-height:130px;resize:vertical;font-family:inherit"></textarea>
-    <button class="btn accent" style="width:100%;justify-content:center;margin-bottom:16px" onclick="doTranslate()"><i class="fas fa-language"></i> Translate Now</button>
-    <div id="translateResults"></div>
-  </div></div>
+  </div>
 </div>
 
 <!-- 4. DATA ANALYSIS PANEL -->
@@ -802,34 +846,9 @@ window.__wkCodeBlocks = {};
 <!-- SETTINGS MODAL -->
 <div class="modal-bg" id="settingsModal">
   <div class="modal">
-    <div class="modal-head">
-      <div class="modal-title"><i class="fas fa-cog"></i> Settings</div>
-      <button class="modal-close" onclick="closeModal('settingsModal')"><i class="fas fa-times"></i></button>
-    </div>
-
-    <div class="settings-group">
-      <div class="settings-group-title"><i class="fas fa-palette"></i> Appearance</div>
-      <div class="settings-card">
-        <div class="toggle-row">
-          <div class="toggle-label">Light Mode</div>
-          <div class="toggle-switch" id="lightModeToggle" onclick="toggleLightMode()"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="settings-group">
-      <div class="settings-group-title"><i class="fas fa-user"></i> Profile & Account</div>
-      <div class="settings-card">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="avatar" style="width:52px;height:52px;font-size:20px" id="settingsAvatar">WK</div>
-          <div style="flex:1">
-            <div id="settingsUserEmail" style="font-size:13px;color:var(--text-secondary);margin-bottom:6px">Not signed in</div>
-            <button class="btn accent" style="font-size:12px;padding:6px 12px" onclick="signInWithGoogle()"><i class="fab fa-google"></i> Link Google</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
+    <div class="modal-head"><div class="modal-title"><i class="fas fa-cog"></i> Settings</div><button class="modal-close" onclick="closeModal('settingsModal')"><i class="fas fa-times"></i></button></div>
+    <div class="settings-group"><div class="settings-group-title"><i class="fas fa-palette"></i> Appearance</div><div class="settings-card"><div class="toggle-row"><div class="toggle-label">Light Mode</div><div class="toggle-switch" id="lightModeToggle" onclick="toggleLightMode()"></div></div></div></div>
+    <div class="settings-group"><div class="settings-group-title"><i class="fas fa-user"></i> Profile & Account</div><div class="settings-card"><div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="width:52px;height:52px;font-size:20px" id="settingsAvatar">WK</div><div style="flex:1"><div id="settingsUserEmail" style="font-size:13px;color:var(--text-secondary);margin-bottom:6px">Not signed in</div><button class="btn accent" style="font-size:12px;padding:6px 12px" onclick="signInWithGoogle()"><i class="fab fa-google"></i> Link Google</button></div></div></div></div>
     <div class="settings-group">
       <div class="settings-group-title"><i class="fas fa-masks-theater"></i> AI Persona</div>
       <div class="settings-card">
@@ -842,46 +861,33 @@ window.__wkCodeBlocks = {};
         <button class="btn solid" style="width:100%; justify-content:center; font-size:12px;" onclick="openCustomPersonaModal()"><i class="fas fa-plus"></i> Create Custom Persona</button>
       </div>
     </div>
-
     <div class="settings-group">
       <div class="settings-group-title"><i class="fas fa-sliders-h"></i> Features</div>
       <div class="settings-card">
-        <div class="toggle-row">
-          <div class="toggle-label">Enable Web Search</div>
-          <div class="toggle-switch on" id="webSearchToggle" onclick="toggleWebSearchSetting()"></div>
-        </div>
+        <div class="toggle-row"><div class="toggle-label">Enable Web Search</div><div class="toggle-switch on" id="webSearchToggle" onclick="toggleWebSearchSetting()"></div></div>
         <div style="height:1px;background:var(--border-subtle);margin:10px 0"></div>
-        <div class="toggle-row">
-          <div class="toggle-label">Enable Cross-Chat Memory</div>
-          <div class="toggle-switch on" id="memoryToggle" onclick="toggleMemorySetting()"></div>
-        </div>
+        <div class="toggle-row"><div class="toggle-label">Enable Cross-Chat Memory</div><div class="toggle-switch on" id="memoryToggle" onclick="toggleMemorySetting()"></div></div>
         <div style="height:1px;background:var(--border-subtle);margin:10px 0"></div>
-        <div class="toggle-row">
-          <div class="toggle-label">Enable Streaming</div>
-          <div class="toggle-switch on" id="streamingToggle" onclick="toggleStreamingSetting()"></div>
-        </div>
+        <div class="toggle-row"><div class="toggle-label">Enable Streaming</div><div class="toggle-switch on" id="streamingToggle" onclick="toggleStreamingSetting()"></div></div>
       </div>
     </div>
-
     <div class="settings-group">
       <div class="settings-group-title"><i class="fas fa-key"></i> API Keys (optional)</div>
       <div class="settings-card">
         <input type="password" class="input-field" id="apiKeyInput" placeholder="Gemini API key (optional)" autocomplete="off">
-        <input type="password" class="input-field" id="deepseekKeyInput" placeholder="DeepSeek API key (optional fallback)" autocomplete="off">
-        <input type="password" class="input-field" id="replicateKeyInput" placeholder="Replicate API key (optional)" autocomplete="off" style="margin-bottom:0">
+        <input type="password" class="input-field" id="replicateKeyInput" placeholder="Replicate API key (optional)" autocomplete="off">
       </div>
     </div>
-
     <div class="settings-group">
       <div class="settings-group-title"><i class="fas fa-robot"></i> AI Model</div>
       <div class="settings-card">
         <select class="input-field" id="modelSelect" style="margin-bottom:0">
-          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite — Blazing Fast ⚡</option>
-          <option value="gemini-3.8-flash">Gemini 3.8 Flash — Smart & Deep 🧠</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-lite — Reality & Smart Blazing Fast ✅</option>
+          <option value="gemini-3.8-flash">Gemini 3.1 Flash — Best for Web Search 🔍</option>
+          <option value="gemini-3.5-flash">Gemini 2.5 Flash — Instant</option>
         </select>
       </div>
     </div>
-
     <div class="settings-group">
       <div class="settings-group-title"><i class="fas fa-palette"></i> Accent color</div>
       <div class="settings-card">
@@ -895,18 +901,16 @@ window.__wkCodeBlocks = {};
         </div>
       </div>
     </div>
-
     <div class="settings-group">
       <div class="settings-group-title"><i class="fas fa-file-export"></i> Backup & Restore</div>
       <div class="settings-card">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn solid" style="flex:1;justify-content:center" onclick="exportData()"><i class="fas fa-download"></i> Export</button>
           <button class="btn solid" style="flex:1;justify-content:center" onclick="document.getElementById('importInput').click()"><i class="fas fa-upload"></i> Import</button>
-          <input type="file" id="importInput" accept="application/json" style="display:none" onchange="importData(event)">
-        </div>
+          <input type="file" id="importInput" accept="application/json" 
+       </div>
       </div>
     </div>
-
     <div class="modal-actions" style="justify-content:space-between">
       <button class="btn ghost" style="color:#f87171" onclick="openSignOutModal()"><i class="fas fa-sign-out-alt"></i> Sign out</button>
       <button class="btn accent" onclick="saveSettings()">Save changes</button>
@@ -915,7 +919,7 @@ window.__wkCodeBlocks = {};
 </div>
 
 <div class="toast" id="toast"></div>
-
+  
 <!-- LOAD LIBRARIES -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
@@ -927,6 +931,7 @@ window.__wkCodeBlocks = {};
 
 <script>
   window.__WK_ENV__ = {
+    // 🔴 PASTE YOUR FRESH GEMINI API KEY HERE
     GEMINI_API_KEY: 'YOUR_NEW_GEMINI_KEY_HERE',
     DEEPSEEK_API_KEY: ''
   };
@@ -989,7 +994,7 @@ window.__wkCodeBlocks = {};
         showToast('Welcome, ' + (user.displayName || 'Wise King User') + '! 🎉');
       })
       .catch((error) => {
-        if (["auth/cancelled-popup-request","auth/popup-closed-by-user","auth/user-cancelled"].includes(error.code)) return;
+        if (error.code === "auth/cancelled-popup-request" || error.code === "auth/popup-closed-by-user" || error.code === "auth/user-cancelled") return;
         let msg = "Login failed. ";
         if (error.code === "auth/popup-blocked") msg = "Popup blocked. Please allow popups.";
         else msg += error.message;
@@ -1076,28 +1081,13 @@ window.__wkCodeBlocks = {};
       });
   };
 
-  // ---- SIGN OUT FLOW (fixed, no freeze) ----
-  window.openSignOutModal = function() {
-    if (typeof closeModal === 'function') closeModal('settingsModal');
-    if (typeof closeSidebar === 'function') closeSidebar();
-    setTimeout(() => {
-      document.getElementById('signOutModal')?.classList.add('show');
-    }, 120);
-  };
-  window.askSignOut = window.openSignOutModal;
-
-  window.confirmSignOut = function() {
-    document.getElementById('signOutModal')?.classList.remove('show');
-    if (typeof showToast === 'function') showToast('Signing out... 👋');
-    try {
-      ['wk_logged_in','wk_user_email','wk_user_name','wk_user_uid','wk_guest_mode','wk_user_avatar','wk_chats','wk_vault','wk_cross_memory','wk_music','wk_active_chat'].forEach(k => localStorage.removeItem(k));
-      sessionStorage.clear();
-    } catch(e) { console.warn('Clear error:', e); }
-    signOut(auth).then(() => {
-      window.location.reload();
-    }).catch(() => {
-      window.location.reload();
-    });
+  window.signOutUser = function() {
+    if (confirm("Are you sure you want to sign out?")) {
+      signOut(auth).then(() => {
+        ['wk_logged_in','wk_user_email','wk_user_name','wk_guest_mode','wk_user_avatar','wk_chats','wk_vault','wk_cross_memory','wk_library'].forEach(k => localStorage.removeItem(k));
+        location.reload();
+      }).catch((error) => showToast("Sign out failed: " + error.message));
+    }
   };
 </script>
 
@@ -1107,15 +1097,16 @@ window.__wkCodeBlocks = {};
     window.removeBackground = mod.removeBackground;
   } catch(e) { console.warn('BG removal failed', e); }
 </script>
-
+  
 <script>
 // ============================================================
-// CONFIG & SYSTEM PROMPT
+// CONFIG & SYSTEM PROMPT (Auto-Connect via Vercel/Cloudflare)
 // ============================================================
 const ownerEmail = "kingnice314@gmail.com";
+// Auto-connect keys (Vercel/Cloudflare env-injected or fallback)
 const ENV_GEMINI_KEY = 'AIzaSyDJgzRfoLYzttGpoXr8JzKEqLA19y2V4fU';
-const ENV_GROQ_KEY = window.GROQ_API_KEY || '';  
-  
+const ENV_GROQ_KEY = window.GROQ_API_KEY || '';       // injected by Vercel/Cloudflare if set
+ 
 const SYSTEM_PROMPT = `// ============================================================
 // WISE KING AI 12.0 — PURE UNIVERSAL INTELLIGENCE SYSTEM
 // KNOWLEDGE • WISDOM • CREATIVITY • PROFESSIONAL EXECUTION
@@ -2787,87 +2778,261 @@ Benefit in every story.
 # END OF WISE KING AI 12.0
 `;
 
-window.chats = [];
-window.activeChatId = null;
-let uploadedFiles = [];
+// ============================================================
+// AI PROVIDERS — AUTO-FALLBACK (Gemini → Groq → DeepSeek)
+// ============================================================
+const AI_PROVIDERS = [
+  { name: "Gemini", url: (key, model) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, model: "gemini-3.5-flash-lite" },
+  { name: "Groq", url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.1-8b-instant", authType: "bearer" },
+  { name: "DeepSeek", url: "https://api.deepseek.com/v1/chat/completions", model: "deepseek-chat", authType: "bearer" }
+];
+
+function getApiKey(providerName) {
+  // Priority: user key → env key → default (for Gemini only)
+  const userKey = providerName === 'Gemini' ? localStorage.getItem('wk_api_key') : localStorage.getItem(`wise_${providerName}_key`);
+  if (userKey && userKey.length > 10) return userKey.trim();
+  const envMap = { Gemini: ENV_GEMINI_KEY, Groq: ENV_GROQ_KEY, DeepSeek: ENV_DEEPSEEK_KEY };
+  const envKey = envMap[providerName];
+  if (envKey && envKey.length > 10) return envKey;
+  return null;
+}
+
+async function sendMessageWithFallback(userText, chatHistory = [], signal = null) {
+  for (const provider of AI_PROVIDERS) {
+    const apiKey = getApiKey(provider.name);
+    if (!apiKey) { console.log(`⏭️ ${provider.name}: No key`); continue; }
+    try {
+      let requestBody, headers = { "Content-Type": "application/json" };
+      if (provider.name === "Gemini") {
+        requestBody = {
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents: [
+            ...chatHistory.map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.content }] })),
+            { role: "user", parts: [{ text: userText }] }
+          ]
+        };
+      } else {
+        headers["Authorization"] = `Bearer ${apiKey}`;
+        requestBody = {
+          model: provider.model,
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            ...chatHistory,
+            { role: "user", content: userText }
+          ],
+          temperature: 0.7
+        };
+      }
+      const fetchOpts = { method: "POST", headers, body: JSON.stringify(requestBody) };
+      if (signal) fetchOpts.signal = signal;
+      const url = typeof provider.url === 'function' ? provider.url(apiKey, provider.model) : provider.url;
+      const response = await fetch(url, fetchOpts);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      let reply = provider.name === "Gemini" 
+        ? (data?.candidates?.[0]?.content?.parts?.[0]?.text || "")
+        : (data?.choices?.[0]?.message?.content || "");
+      if (!reply) throw new Error("Empty reply");
+      return { success: true, provider: provider.name, reply };
+    } catch (err) {
+      if (err.name === 'AbortError') throw err;
+      console.warn(`❌ ${provider.name} failed:`, err.message);
+      continue;
+    }
+  }
+  return { success: false, error: "⚠️ All AI providers are busy. Please try again in a moment." };
+}
+window.sendMessageWithFallback = sendMessageWithFallback;
+// ============================================================
+// STATE
+// ============================================================
+let chats = [], activeChatId = null;
+let uploadedImages = [], uploadedDocs = [];
 let isSending = false, currentAbortController = null;
-let vaultMemories = [], crossChatMemory = [];
-let musicLibrary = [];
+let isGuest = false;
+let vaultMemories = [];
+let crossChatMemory = [];
+let library = [];
+let projects = [];
 let deferredInstallPrompt = null;
-let editingMessageIdx = -1, deletingMessageIdx = -1;
-let renamingChatId = null, deletingChatId = null, popupMenuChatId = null;
+let editingMessageIdx = -1;
+let deletingMessageIdx = -1;
+let renamingChatId = null;
+let deletingChatId = null;
+let popupMenuChatId = null;
 let currentShareTarget = null;
-let thinkMode = false, searchMode = false;
-const MEMORY_HISTORY_LIMIT = 60;
+let searchMatches = [];
+let searchCurrentIdx = -1;
+let thinkMode = false;
+let searchMode = false;
+let voiceMode = false;
+let holdToSpeakRecognition = null;
+let isHolding = false;
 
-const __rateLimit = { timestamps: [], maxPerMinute: 20 };
-function __canCallApi() {
-  const now = Date.now();
-  __rateLimit.timestamps = __rateLimit.timestamps.filter(t => now - t < 60000);
-  if (__rateLimit.timestamps.length >= __rateLimit.maxPerMinute) return false;
-  __rateLimit.timestamps.push(now);
-  return true;
+function isUserOwner(email) { return email && email.trim().toLowerCase() === ownerEmail.toLowerCase(); }
+
+// ============================================================
+// LIGHT MODE
+// ============================================================
+function toggleLightMode() {
+  document.body.classList.toggle('light-mode');
+  const isLight = document.body.classList.contains('light-mode');
+  localStorage.setItem('wk_light_mode', isLight ? '1' : '0');
+  document.getElementById('lightModeToggle')?.classList.toggle('on', isLight);
+  showToast(isLight ? '☀️ Light Mode' : '🌙 Dark Mode');
+}
+function loadTheme() {
+  if (localStorage.getItem('wk_light_mode') === '1') {
+    document.body.classList.add('light-mode');
+    document.getElementById('lightModeToggle')?.classList.add('on');
+  }
 }
 
-const $ = id => document.getElementById(id);
-const esc = t => { const d = document.createElement('div'); d.textContent = String(t==null?'':t); return d.innerHTML; };
-function showToast(msg){ const t = $('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), 2000); }
-window.showToast = showToast;
-function showAuthError(msg){ const el = $('authError'); if (!el) return; el.textContent = msg; el.classList.add('show'); $('authSuccess')?.classList.remove('show'); clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('show'), 6000); }
-function showAuthSuccess(msg){ const el = $('authSuccess'); if (!el) return; el.textContent = msg; el.classList.add('show'); $('authError')?.classList.remove('show'); clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('show'), 6000); }
-function switchAuthTab(tab){ $('authError')?.classList.remove('show'); $('authSuccess')?.classList.remove('show'); document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active')); document.querySelectorAll('.auth-panel').forEach(p=>p.classList.remove('active')); if(tab==='signin'){ $('tabSignIn').classList.add('active'); $('panelSignIn').classList.add('active'); } else if(tab==='signup'){ $('tabSignUp').classList.add('active'); $('panelSignUp').classList.add('active'); } else if(tab==='reset'){ $('panelReset').classList.add('active'); } }
-function showResetPasswordForm(){ switchAuthTab('reset'); }
-window.showAuthError = showAuthError; window.showAuthSuccess = showAuthSuccess; window.switchAuthTab = switchAuthTab; window.showResetPasswordForm = showResetPasswordForm;
-
-function unlockApp(name, email, photoURL){
-  $('loginScreen')?.classList.add('hidden');
-  const ma = $('mainApp'); if (ma){ ma.style.display = 'flex'; ma.style.opacity = '1'; }
-  if (name){ $('sidebarName').textContent = name; $('pmName').textContent = name; }
-  if (email){ $('pmEmail').textContent = email; $('settingsUserEmail').textContent = email; }
-  const savedAvatar = localStorage.getItem('wk_user_avatar') || photoURL; if (savedAvatar) applyAvatar(savedAvatar); else applyAvatar(name || 'WK');
-  if (!localStorage.getItem('wk_joined')) localStorage.setItem('wk_joined', new Date().toLocaleDateString());
-  window.activeChatId = null;
-  if ($('welcomeScreen')) $('welcomeScreen').style.display = 'flex';
-  if ($('messagesArea')) $('messagesArea').innerHTML = '';
+// ============================================================
+// MODES
+// ============================================================
+function toggleThinkMode() { thinkMode = !thinkMode; document.getElementById('chipThink').classList.toggle('active', thinkMode); showToast(thinkMode ? '🧠 Deep thinking ON' : '🧠 OFF'); }
+function toggleSearchMode() { searchMode = !searchMode; document.getElementById('chipSearch').classList.toggle('active', searchMode); showToast(searchMode ? '🌐 Search ON' : '🌐 OFF'); }
+function toggleVoiceMode() { voiceMode = !voiceMode; const box = document.getElementById('gkInputBox'); if (voiceMode) box.classList.add('voice-mode'); else { box.classList.remove('voice-mode'); document.getElementById('messageInput').focus(); } }
+function initHoldToSpeak() {
+  const pill = document.getElementById('gkHoldPill');
+  const label = document.getElementById('gkHoldLabel');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { pill.style.display = 'none'; return; }
+  const startHold = (e) => {
+    e.preventDefault(); if (isHolding) return;
+    isHolding = true; pill.classList.add('holding'); label.textContent = 'Listening...';
+    holdToSpeakRecognition = new SR();
+    holdToSpeakRecognition.lang = 'en-NG';
+    holdToSpeakRecognition.continuous = true;
+    holdToSpeakRecognition.interimResults = true;
+    let finalText = '';
+    holdToSpeakRecognition.onresult = (ev) => {
+      let interim = '';
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const t = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) finalText += t + ' ';
+        else interim += t;
+      }
+      label.textContent = (finalText + interim).trim().slice(0, 60) || 'Listening...';
+    };
+    try { holdToSpeakRecognition.start(); } catch(err) {}
+    window._holdFinalText = () => finalText;
+  };
+  const endHold = async () => {
+    if (!isHolding) return;
+    isHolding = false; pill.classList.remove('holding'); label.textContent = 'Hold to speak';
+    try { if (holdToSpeakRecognition) holdToSpeakRecognition.stop(); } catch(err) {}
+    await new Promise(r => setTimeout(r, 300));
+    const captured = (window._holdFinalText ? window._holdFinalText() : '').trim();
+    if (captured) { document.getElementById('messageInput').value = captured; handleInputChange(); setTimeout(() => sendMessage(), 250); }
+    else showToast('Did not catch that');
+    holdToSpeakRecognition = null; window._holdFinalText = null;
+  };
+  pill.addEventListener('mousedown', startHold);
+  pill.addEventListener('mouseup', endHold);
+  pill.addEventListener('mouseleave', endHold);
+  pill.addEventListener('touchstart', startHold, {passive:false});
+  pill.addEventListener('touchend', endHold, {passive:false});
+  pill.addEventListener('touchcancel', endHold, {passive:false});
 }
-window.unlockApp = unlockApp;
 
-function forceShowLoginScreen(){
-  const ls = $('loginScreen'), ma = $('mainApp');
-  if (ma){ ma.style.opacity = '0'; ma.style.display = 'none'; }
-  if (ls){ ls.classList.remove('hidden'); ls.style.opacity = '1'; ls.style.pointerEvents = 'auto'; }
-  ['signInEmail','signInPassword','signUpName','signUpEmail','signUpPassword','resetEmail'].forEach(id => { const el = $(id); if (el) el.value = ''; });
-  $('authError')?.classList.remove('show'); $('authSuccess')?.classList.remove('show');
-  window.activeChatId = null; saveChats(); renderChats(); renderMessages(); switchAuthTab('signin');
+// ============================================================
+// AUTH UI
+// ============================================================
+function showAuthError(msg) { const el = document.getElementById('authError'); if (!el) return; el.textContent = msg; el.classList.add('show'); document.getElementById('authSuccess').classList.remove('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 6000); }
+function showAuthSuccess(msg) { const el = document.getElementById('authSuccess'); if (!el) return; el.textContent = msg; el.classList.add('show'); document.getElementById('authError').classList.remove('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 6000); }
+function clearAuthMessages() { const e1 = document.getElementById('authError'); if (e1) e1.classList.remove('show'); const e2 = document.getElementById('authSuccess'); if (e2) e2.classList.remove('show'); }
+function switchAuthTab(tab) {
+  clearAuthMessages();
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+  if (tab === 'signin') { document.getElementById('tabSignIn').classList.add('active'); document.getElementById('panelSignIn').classList.add('active'); }
+  else if (tab === 'signup') { document.getElementById('tabSignUp').classList.add('active'); document.getElementById('panelSignUp').classList.add('active'); }
+  else if (tab === 'reset') { document.getElementById('panelReset').classList.add('active'); }
 }
-window.forceShowLoginScreen = forceShowLoginScreen;
+function showResetPasswordForm() { switchAuthTab('reset'); }
 
-function skipLoginAsGuest(){
-  localStorage.setItem('wk_logged_in', '1'); localStorage.setItem('wk_guest_mode', '1'); localStorage.setItem('wk_user_email', 'guest@local.mode'); localStorage.setItem('wk_user_name', 'Guest'); localStorage.setItem('wk_user_uid', 'guest_device_01');
-  if (!localStorage.getItem('wk_joined')) localStorage.setItem('wk_joined', new Date().toLocaleDateString());
-  unlockApp('Guest', 'Local Mode', null); loadChatsFromLocalStorage(); showToast('👤 Welcome, Guest — Local Mode');
+function unlockApp(name, email, photoURL) {
+  const ls = document.getElementById('loginScreen');
+  if (ls) { ls.classList.add('hidden'); ls.style.display = 'none'; }
+  const ma = document.getElementById('mainApp');
+  if (ma) ma.style.opacity = '1';
+  if (name) { const el1 = document.getElementById('sidebarName'); if (el1) el1.textContent = name; const el2 = document.getElementById('pmName'); if (el2) el2.textContent = name; }
+  if (email) { const el1 = document.getElementById('settingsUserEmail'); if (el1) el1.textContent = email; const el2 = document.getElementById('pmEmail'); if (el2) el2.textContent = email; }
+  const savedAvatar = localStorage.getItem('wk_user_avatar') || photoURL;
+  if (savedAvatar) applyAvatar(savedAvatar);
 }
-window.skipLoginAsGuest = skipLoginAsGuest;
+function skipLoginAsGuest() {
+  clearAuthMessages();
+  isGuest = true;
+  localStorage.setItem('wk_logged_in', '1');
+  localStorage.setItem('wk_guest_mode', '1');
+  localStorage.setItem('wk_user_email', 'guest@local.mode');
+  unlockApp('Guest', 'Guest Mode (not synced)', null);
+  loadChatsFromLocalStorage();
+  showToast('👤 Welcome, Guest');
+}
 
-function applyAvatar(data){
-  if (!data || typeof data !== 'string') data = 'WK';
-  let html;
-  if (data.startsWith('http') || data.startsWith('data:image')) html = '<img src="' + data + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="avatar">';
-  else if (data === 'WK') html = window.WK_LOGO_INLINE(36);
-  else { const parts = data.trim().split(/\s+/).filter(Boolean); const initials = (parts[0]?.[0] || '') + (parts.length > 1 ? parts[parts.length-1][0] : ''); html = esc((initials.toUpperCase() || 'U')); }
-  ['sidebarAvatar','topProfileAvatar','pmAvatar','settingsAvatar'].forEach(id => { const el = $(id); if (el) el.innerHTML = html; });
+// ============================================================
+// CHATS
+// ============================================================
+function loadChatsFromLocalStorage() {
+  try { const s = localStorage.getItem('wk_chats'); if (s) chats = JSON.parse(s); } catch(e) { chats = []; }
+  if (!Array.isArray(chats) || !chats.length) chats = [{ id:'chat-'+Date.now(), title:'New chat', messages:[], createdAt:Date.now() }];
+  if (!activeChatId) activeChatId = chats[0].id;
+  renderChats(); renderMessages();
 }
-window.applyAvatar = applyAvatar;
-
-function handleProfilePhotoUpload(e){
-  const f = e.target.files[0]; if (!f) return;
-  if (!f.type.startsWith('image/')) return showToast('⚠️ Select an image');
-  if (f.size > 5*1024*1024) return showToast('⚠️ Max 5MB');
-  const fr = new FileReader();
-  fr.onload = ev => { try { localStorage.setItem('wk_user_avatar', ev.target.result); applyAvatar(ev.target.result); showToast('✅ Photo updated!'); } catch(err) { showToast('⚠️ Storage full'); } };
-  fr.readAsDataURL(f); e.target.value = '';
+function saveChats() { localStorage.setItem('wk_chats', JSON.stringify(chats)); renderChats(); }
+function createNewChat() {
+  const id = 'chat-' + Date.now();
+  chats.unshift({ id, title:'New chat', messages:[], createdAt:Date.now(), pinned:false });
+  activeChatId = id; saveChats(); renderMessages();
+  document.getElementById('messageInput').focus(); closeSidebar();
 }
-window.handleProfilePhotoUpload = handleProfilePhotoUpload;
+function switchToChat(id) { activeChatId = id; renderChats(); renderMessages(); closeSidebar(); }
+function renderChats() {
+  const list = document.getElementById('chatsList'); if (!list) return;
+  list.innerHTML = '';
+  const sorted = [...chats].sort((a,b) => { const pa = a.pinned ? 1 : 0, pb = b.pinned ? 1 : 0; if (pa !== pb) return pb - pa; return (b.createdAt || 0) - (a.createdAt || 0); });
+  sorted.forEach(chat => {
+    const div = document.createElement('div');
+    div.className = 'chat-item' + (chat.id === activeChatId ? ' active' : '') + (chat.pinned ? ' pinned' : '');
+    div.innerHTML = `<span class="chat-title">${escapeHtml(chat.title)}</span>${chat.id === activeChatId ? '<span class="active-dot"></span>' : ''}<button class="chat-menu-btn"><i class="fas fa-ellipsis-vertical"></i></button>`;
+    div.querySelector('.chat-title').addEventListener('click', () => switchToChat(chat.id));
+    div.querySelector('.chat-menu-btn').addEventListener('click', (e) => { e.stopPropagation(); openChatMenu(e, chat.id); });
+    list.appendChild(div);
+  });
+}
+function openChatMenu(e, chatId) {
+  e.stopPropagation(); closeChatMenu(); popupMenuChatId = chatId;
+  const menu = document.getElementById('chatPopupMenu');
+  const chat = chats.find(c => c.id === chatId);
+  document.getElementById('chatPinLabel').textContent = chat && chat.pinned ? 'Unpin chat' : 'Pin chat';
+  const rect = e.currentTarget.getBoundingClientRect();
+  const menuW = 210;
+  menu.style.visibility = 'hidden'; menu.classList.add('show');
+  const menuH = menu.offsetHeight || 240;
+  let left = rect.right - menuW; if (left < 8) left = 8;
+  if (left + menuW > window.innerWidth - 8) left = window.innerWidth - menuW - 8;
+  let top = rect.bottom + 6; if (top + menuH > window.innerHeight - 8) top = rect.top - menuH - 6;
+  if (top < 8) top = 8;
+  menu.style.left = left + 'px'; menu.style.top = top + 'px'; menu.style.visibility = 'visible';
+}
+function closeChatMenu() { const menu = document.getElementById('chatPopupMenu'); if (menu) menu.classList.remove('show'); popupMenuChatId = null; }
+function togglePinCurrentChat() { const chat = chats.find(c => c.id === popupMenuChatId); if (!chat) return; chat.pinned = !chat.pinned; saveChats(); closeChatMenu(); showToast(chat.pinned ? '📌 Pinned' : '📍 Unpinned'); }
+function renameCurrentChat() { const chat = chats.find(c => c.id === popupMenuChatId); if (!chat) return; renamingChatId = chat.id; document.getElementById('renameChatInput').value = chat.title; document.getElementById('renameChatModal').classList.add('show'); closeChatMenu(); }
+function saveRenamedChat() { const n = document.getElementById('renameChatInput').value.trim(); if (!n) return showToast('Name required'); const chat = chats.find(c => c.id === renamingChatId); if (!chat) return; chat.title = n; saveChats(); renderMessages(); closeModal('renameChatModal'); showToast('✅ Renamed'); }
+function deleteCurrentChat() { deletingChatId = popupMenuChatId; document.getElementById('deleteChatModal').classList.add('show'); closeChatMenu(); }
+function confirmDeleteChat() {
+  if (!deletingChatId) return;
+  const idx = chats.findIndex(c => c.id === deletingChatId);
+  if (idx >= 0) chats.splice(idx, 1);
+  if (activeChatId === deletingChatId) { activeChatId = chats.length > 0 ? chats[0].id : null; if (!activeChatId) { const id = 'chat-' + Date.now(); chats.unshift({ id, title:'New chat', messages:[], createdAt:Date.now() }); activeChatId = id; } }
+  saveChats(); renderMessages(); closeModal('deleteChatModal'); deletingChatId = null; showToast('🗑️ Deleted');
+}
+function shareCurrentChat() { const chat = chats.find(c => c.id === popupMenuChatId); if (!chat) return; currentShareTarget = { type: 'chat', title: chat.title, text: `Check out this chat: "${chat.title}"` }; closeChatMenu(); openSharePopup(); }
+document.addEventListener('click', (e) => { const menu = document.getElementById('chatPopupMenu'); if (!menu || !menu.classList.contains('show')) return; if (e.target.closest('#chatPopupMenu')) return; if (e.target.closest('.chat-menu-btn')) return; closeChatMenu(); }, true);
 
 function renderMarkdown(src){
   let s = esc(src || '');
